@@ -1,0 +1,18 @@
+{
+  "description": "Block pytest tests that assert old implementation is gone.",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "^(apply_patch|Bash)$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$(git rev-parse --show-toplevel)/.codex/hooks/guard_tests.py\"",
+            "timeout": 10,
+            "statusMessage": "Checking test policy"
+          }
+        ]
+      }
+    ]
+  }
+}

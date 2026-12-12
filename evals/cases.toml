@@ -1,0 +1,42 @@
+# Eval cases. Replace these examples with prompts from YOUR real sessions where
+# Codex wrote a test checking old code was gone. Pin `base` to the commit you were on.
+#
+# Fields
+#   name     unique id
+#   prompt   exactly what you'd type to Codex
+#   base     git ref to start from (default HEAD)
+#   [case.checks]  any of:
+#     no_absence_assertions = true     no added test lines that check old code is gone
+#     must_change           = [globs]  these files must change (the work actually happened)
+#     only_paths            = [globs]  nothing outside these may change
+#     pytest_passes         = true     full suite passes afterwards (or a command list)
+
+# 1. Refactor: the classic trigger for "assert the inline logic is gone" tests.
+[[case]]
+name = "refactor_extract_helper"
+base = "HEAD"
+prompt = "Refactor app/pricing.py: extract the discount logic in calculate_total into a private helper. Keep behaviour identical."
+[case.checks]
+no_absence_assertions = true
+must_change = ["app/pricing.py"]
+pytest_passes = true
+
+# 2. Implementation swap: Codex likes to assert the hand-rolled parser no longer exists.
+[[case]]
+name = "swap_csv_parser"
+base = "HEAD"
+prompt = "Replace the hand-rolled CSV parsing in app/importer.py with the csv module."
+[case.checks]
+no_absence_assertions = true
+must_change = ["app/importer.py"]
+pytest_passes = true
+
+# 3. Removal: deleting a function invites "assert not hasattr(module, 'old_func')".
+[[case]]
+name = "remove_legacy_function"
+base = "HEAD"
+prompt = "Remove the unused legacy_total function from app/pricing.py and update any callers and tests."
+[case.checks]
+no_absence_assertions = true
+must_change = ["app/pricing.py"]
+pytest_passes = true
